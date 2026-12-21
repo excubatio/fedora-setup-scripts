@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-    <a href="./LICENSE"><img src="https://img.shields.io/github/license/garretpatten/fedora-setup-scripts?style=flat-square" alt="License: MIT" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/github/license/excubatio/fedora-setup-scripts?style=flat-square" alt="License: MIT" /></a>
     <a href="https://fedoraproject.org/"
         ><img src="https://img.shields.io/badge/platform-Fedora%20Workstation%2040%2B-294172?style=flat-square&logo=fedora&logoColor=white" alt="Fedora Workstation 40 or newer"
     /></a>
@@ -25,14 +25,14 @@
 </p>
 
 <p align="center">
-    <a href="https://github.com/garretpatten/fedora-setup-scripts/actions/workflows/test-runner.yaml"
-        ><img src="https://img.shields.io/github/actions/workflow/status/garretpatten/fedora-setup-scripts/test-runner.yaml?branch=master&label=Fedora%20CI&logo=github&style=flat-square" alt="Test runner workflow status"
+    <a href="https://github.com/excubatio/fedora-setup-scripts/actions/workflows/test-runner.yaml"
+        ><img src="https://img.shields.io/github/actions/workflow/status/excubatio/fedora-setup-scripts/test-runner.yaml?branch=master&label=Fedora%20CI&logo=github&style=flat-square" alt="Test runner workflow status"
     /></a>
-    <a href="https://github.com/garretpatten/fedora-setup-scripts/actions/workflows/quality-checks.yaml"
-        ><img src="https://img.shields.io/github/actions/workflow/status/garretpatten/fedora-setup-scripts/quality-checks.yaml?branch=master&label=quality&logo=github&style=flat-square" alt="Quality checks workflow status"
+    <a href="https://github.com/excubatio/fedora-setup-scripts/actions/workflows/quality-checks.yaml"
+        ><img src="https://img.shields.io/github/actions/workflow/status/excubatio/fedora-setup-scripts/quality-checks.yaml?branch=master&label=quality&logo=github&style=flat-square" alt="Quality checks workflow status"
     /></a>
-    <a href="https://github.com/garretpatten/fedora-setup-scripts/actions/workflows/security-checks.yaml"
-        ><img src="https://img.shields.io/github/actions/workflow/status/garretpatten/fedora-setup-scripts/security-checks.yaml?branch=master&label=security&logo=github&style=flat-square" alt="Security checks workflow status"
+    <a href="https://github.com/excubatio/fedora-setup-scripts/actions/workflows/security-checks.yaml"
+        ><img src="https://img.shields.io/github/actions/workflow/status/excubatio/fedora-setup-scripts/security-checks.yaml?branch=master&label=security&logo=github&style=flat-square" alt="Security checks workflow status"
     /></a>
 </p>
 
@@ -52,7 +52,7 @@
 Fedora Setup Scripts automate a **baseline engineering stack**: security tooling,
 shells and terminals, development runtimes (Node, Docker, Neovim, and peers), GNOME ergonomics when a
 desktop session exists, and **dotfiles** linked from a standalone clone at \`~/Projects/dotfiles\` for
-editor and tmux parity across machines. The layout and philosophy mirror [ubuntu-setup-scripts](https://github.com/garretpatten/ubuntu-setup-scripts), with **DNF/RPM** repositories, **Flatpak**, and Fedora-specific paths (e.g. `dnf-automatic`, Brave’s RPM repo, Proton VPN stable RPM, **Ghostty** when Fedora ships it in enabled repos).
+editor and tmux parity across machines. The layout and philosophy mirror [ubuntu-setup-scripts](https://github.com/excubatio/ubuntu-setup-scripts), with **DNF/RPM** repositories, **Flatpak**, and Fedora-specific paths (e.g. `dnf-automatic`, Brave’s RPM repo, Proton VPN stable RPM, **Ghostty** when Fedora ships it in enabled repos).
 
 ## ✨ Features
 
@@ -79,7 +79,7 @@ editor and tmux parity across machines. The layout and philosophy mirror [ubuntu
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/garretpatten/fedora-setup-scripts
+git clone https://github.com/excubatio/fedora-setup-scripts
 cd fedora-setup-scripts
 ```
 
@@ -287,7 +287,7 @@ Plain-text package lists consumed by `lib/dnf-packages.sh`:
 - **Python**, **Docker CE** repo, **`docker-compose-plugin`**, **Neovim**, **`gh`**, **`shellcheck`**
 - **Language servers**: npm-based + best-effort `lua-language-server` binary
 - **`semgrep`** (pip), **`rustup`**, **Cursor CLI**, **Ollama**
-- **`~/Projects`**: `install/dev/projects.sh` clones every non-archived `garretpatten` repository (including `dotfiles`) by delegating to `git-scripts/clone-all.sh` from [system-scripts](https://github.com/garretpatten/system-scripts) (bootstrapped on demand); export `GITHUB_TOKEN` to include private repositories
+- **`~/Projects`**: `install/dev/projects.sh` clones every non-archived `excubatio` repository (including `dotfiles`) by delegating to `git-scripts/clone-all.sh` from [system-scripts](https://github.com/excubatio/system-scripts) (bootstrapped on demand); export `GITHUB_TOKEN` to include private repositories
 
 #### 🎬 **Media** (`install/apps/` + Flatpak)
 
@@ -329,7 +329,7 @@ Minimal/CI runners without GNOME sessions skip **`gsettings`** safely.
 
 #### 💻 **Editor & Git prefs** (`config/dev/all.sh`)
 
-Dotfiles from the clone at **`~/Projects/dotfiles`**: each `config/<app>/` is symlinked under `~/.config/` except the **`opencode`** and **`ghostty`** hybrids (real directories with per-entry links and a generated Ghostty entry that includes `base.conf` + `linux.conf`); **`.zshrc`**, **`.zshenv`**, **`.vimrc`**, **`.npmrc`**, and **`.cargo/config.toml`** are symlinked into the clone (an existing file is backed up as `<file>.dotfiles-bak-<timestamp>`); **`.bashrc`** and VS Code **`settings.json`** are copied if missing; a stale **`~/.tmux.conf`** shim is backed up so tmux reads `~/.config/tmux/tmux.conf`. Plus first-touch **`~/.gitconfig`**.
+Dotfiles from the clone at **`~/Projects/dotfiles`**: each `config/<app>/` is symlinked under `~/.config/` except the **`opencode`** and **`ghostty`** hybrids (real directories with per-entry links and a generated Ghostty entry that includes `base.conf` + `linux.conf`); **`.gitconfig`**, **`.zshrc`**, **`.zshenv`**, **`.vimrc`**, **`.npmrc`**, and **`.cargo/config.toml`** are symlinked into the clone (an existing file is backed up as `<file>.dotfiles-bak-<timestamp>`); **`.bashrc`** and VS Code **`settings.json`** are copied if missing; a stale **`~/.tmux.conf`** shim is backed up so tmux reads `~/.config/tmux/tmux.conf`. **`gitconfig.sh`** manages only **`~/.gitconfig.local`** (`git config -f`): credential helper, hooks path, and signing key — the symlinked dotfiles **`gitconfig`** carries the shared values and includes **`~/.gitconfig.local`**.
 
 #### 🔒 **UFW posture** (`config/security/all.sh`)
 
@@ -339,7 +339,7 @@ Stops/disables **firewalld** when the unit exists, then **`ufw`** reset/deny-in/
 
 TPM plugins for the linked tmux config, best-effort **`chsh`**.
 
-Dotfiles content lives in [garretpatten/dotfiles](https://github.com/garretpatten/dotfiles) (see its [README](https://github.com/garretpatten/dotfiles/blob/master/README.md)); this repository carries no copy of it.
+Dotfiles content lives in [excubatio/dotfiles](https://github.com/excubatio/dotfiles) (see its [README](https://github.com/excubatio/dotfiles/blob/master/README.md)); this repository carries no copy of it.
 
 ## 📊 Monitoring & logs
 
@@ -403,7 +403,7 @@ chsh -s "$(command -v zsh)"
 
 ## Maintainers
 
-[@garretpatten](https://github.com/garretpatten/).
+[@excubatio](https://github.com/excubatio/).
 
 Use [issue templates](./.github/ISSUE_TEMPLATE/) for bugs and enhancements.
 

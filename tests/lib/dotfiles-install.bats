@@ -23,7 +23,7 @@ teardown() {
 }
 
 # seed_dotfiles_repo <dir> = a local git repo standing in for
-# garretpatten/dotfiles, so on-demand cloning is tested without the network.
+# excubatio/dotfiles, so on-demand cloning is tested without the network.
 seed_dotfiles_repo() {
     local dir="$1"
     cp -a "$FIXTURES_DIR/dotfiles" "$dir"
