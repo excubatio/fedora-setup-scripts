@@ -25,17 +25,21 @@ fi
 git config -f "$local_config" --unset-all credential.https://github.com.helper 2>/dev/null || true
 git config -f "$local_config" --unset-all credential.https://gist.github.com.helper 2>/dev/null || true
 
+# Every read below needs --includes: ~/.gitconfig is the shared clone
+# symlink carrying [include] ~/.gitconfig.local, and an explicit --global
+# read ignores include directives by default — the values these guards
+# look for live in the included local file.
 # Shared Git pre-commit hook (symlinked by config/dotfiles.sh)
-if ! git config --global core.hooksPath >/dev/null 2>&1; then
+if ! git config --global --includes core.hooksPath >/dev/null 2>&1; then
     git config -f "$local_config" core.hooksPath "$HOME/.config/githooks"
 fi
 
 # Signing key: write a placeholder only when none is configured, then enable
 # signed commits only if GPG clearsigning actually succeeds with that key.
-if ! git config --global user.signingkey >/dev/null 2>&1; then
-    git config -f "$local_config" user.signingkey "$(git config --global user.email || true)"
+if ! git config --global --includes user.signingkey >/dev/null 2>&1; then
+    git config -f "$local_config" user.signingkey "$(git config --global --includes user.email || true)"
 fi
-signing_key="$(git config --global user.signingkey 2>/dev/null || true)"
+signing_key="$(git config --global --includes user.signingkey 2>/dev/null || true)"
 if [[ -n "$signing_key" ]] && printf 'test\n' | gpg --clearsign --local-user "$signing_key" >/dev/null 2>&1; then
     git config -f "$local_config" commit.gpgsign true
 fi

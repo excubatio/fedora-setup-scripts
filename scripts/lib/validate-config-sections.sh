@@ -81,16 +81,19 @@ validate_config_git() {
     check_clone_path gitconfig "$HOME/.gitconfig"
     check_path gitconfig-local "$HOME/.gitconfig.local"
     credential_helper="/usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret"
+    # --includes is required: ~/.gitconfig is the shared clone symlink and
+    # carries [include] ~/.gitconfig.local, where the helper is configured.
+    # An explicit --global read ignores include directives by default.
     if [[ -x "$credential_helper" ]]; then
         check_path git-credential-libsecret "$credential_helper"
-        if git config --global --get credential.helper 2>/dev/null | grep -Fq "$credential_helper"; then
+        if git config --global --includes --get credential.helper 2>/dev/null | grep -Fq "$credential_helper"; then
             pass git-credential-helper 'ready for next commit (name and PAT at push)'
         else
             fail git-credential-helper "git config --global credential.helper $credential_helper"
         fi
     else
-        if git config --global --get credential.helper 2>/dev/null | grep -q .; then
-            pass git-credential-helper "$(git config --global --get credential.helper 2>/dev/null)"
+        if git config --global --includes --get credential.helper 2>/dev/null | grep -q .; then
+            pass git-credential-helper "$(git config --global --includes --get credential.helper 2>/dev/null)"
         else
             fail git-credential-helper 'git credential.helper not set'
         fi
