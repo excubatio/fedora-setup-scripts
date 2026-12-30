@@ -28,6 +28,31 @@ validate_config_dotfiles() {
     check_clone_path vimrc "$HOME/.vimrc"
     check_clone_path npmrc "$HOME/.npmrc"
     check_clone_path cargo-config "$HOME/.cargo/config.toml"
+    # pip.conf and uv.toml flow through the whole-dir ~/.config links.
+    check_clone_path pip-conf "$HOME/.config/pip/pip.conf"
+    check_clone_path uv-toml "$HOME/.config/uv/uv.toml"
+    # 7-day package supply-chain cooldowns from dotfiles (issue #23): each
+    # tool's config must not just exist but carry its cooldown key.
+    if grep -q "min-release-age=7" "$HOME/.npmrc" 2>/dev/null; then
+        pass npmrc-cooldown '7-day supply-chain cooldown in ~/.npmrc'
+    else
+        fail npmrc-cooldown 'expected min-release-age=7 in ~/.npmrc'
+    fi
+    if grep -q "global-min-publish-age" "$HOME/.cargo/config.toml" 2>/dev/null; then
+        pass cargo-cooldown '7-day supply-chain cooldown in ~/.cargo/config.toml'
+    else
+        fail cargo-cooldown 'expected global-min-publish-age in ~/.cargo/config.toml'
+    fi
+    if grep -q "uploaded-prior-to" "$HOME/.config/pip/pip.conf" 2>/dev/null; then
+        pass pip-cooldown '7-day supply-chain cooldown in ~/.config/pip/pip.conf'
+    else
+        fail pip-cooldown 'expected uploaded-prior-to in ~/.config/pip/pip.conf'
+    fi
+    if grep -q "exclude-newer" "$HOME/.config/uv/uv.toml" 2>/dev/null; then
+        pass uv-cooldown '7-day supply-chain cooldown in ~/.config/uv/uv.toml'
+    else
+        fail uv-cooldown 'expected exclude-newer in ~/.config/uv/uv.toml'
+    fi
     check_path bashrc "$HOME/.bashrc"
 }
 
@@ -56,16 +81,19 @@ validate_config_git() {
     check_clone_path gitconfig "$HOME/.gitconfig"
     check_path gitconfig-local "$HOME/.gitconfig.local"
     credential_helper="/usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret"
+    # --includes is required: ~/.gitconfig is the shared clone symlink and
+    # carries [include] ~/.gitconfig.local, where the helper is configured.
+    # An explicit --global read ignores include directives by default.
     if [[ -x "$credential_helper" ]]; then
         check_path git-credential-libsecret "$credential_helper"
-        if git config --global --get credential.helper 2>/dev/null | grep -Fq "$credential_helper"; then
+        if git config --global --includes --get credential.helper 2>/dev/null | grep -Fq "$credential_helper"; then
             pass git-credential-helper 'ready for next commit (name and PAT at push)'
         else
             fail git-credential-helper "git config --global credential.helper $credential_helper"
         fi
     else
-        if git config --global --get credential.helper 2>/dev/null | grep -q .; then
-            pass git-credential-helper "$(git config --global --get credential.helper 2>/dev/null)"
+        if git config --global --includes --get credential.helper 2>/dev/null | grep -q .; then
+            pass git-credential-helper "$(git config --global --includes --get credential.helper 2>/dev/null)"
         else
             fail git-credential-helper 'git credential.helper not set'
         fi
