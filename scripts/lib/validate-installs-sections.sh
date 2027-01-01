@@ -20,6 +20,7 @@ validate_preflight() {
     check_version curl curl --version
     check_version wget wget --version
     check_version git git --version
+    check_version git-lfs git-lfs --version
 }
 
 validate_cli_packages() {
